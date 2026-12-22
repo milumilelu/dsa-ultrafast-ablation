@@ -1,11 +1,11 @@
-# Multiscale Analytical Ablation Modeling (DSA) and Physics-Guided Depth Prediction
+# Dual-Scale Analytical Ablation Modeling (DSA) and Physics-Guided Depth Prediction
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-brightgreen.svg)](requirements.txt)
 
 Official reproducible code and three-material micro-pocket benchmark accompanying the manuscript:
 
-> **Multiscale Analytical Ablation Modeling and Physics-Guided Depth Prediction for Ultrafast Laser Micro-Pocketing**  
+> **Dual-Scale Analytical Ablation Modeling and Physics-Guided Depth Prediction for Ultrafast Laser Micro-Pocketing**  
 > Ziwei Ren, Shijin Zhang, Ming Chen\*, and Chuangrui Zheng  
 > *Northwestern Polytechnical University* — Submitted to *Optics & Laser Technology*
 
@@ -122,7 +122,7 @@ If you use this repository or dataset, please cite:
 
 ```bibtex
 @article{ren2026dsa,
-  title   = {Multiscale Analytical Ablation Modeling and Physics-Guided Depth Prediction for Ultrafast Laser Micro-Pocketing},
+  title   = {Dual-Scale Analytical Ablation Modeling and Physics-Guided Depth Prediction for Ultrafast Laser Micro-Pocketing},
   author  = {Ren, Ziwei and Zhang, Shijin and Chen, Ming and Zheng, Chuangrui},
   journal = {Optics \& Laser Technology},
   year    = {2026},

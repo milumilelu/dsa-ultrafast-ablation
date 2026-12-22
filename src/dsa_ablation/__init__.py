@@ -1,4 +1,4 @@
-"""Multiscale Analytical Ablation Modeling (DSA) and Physics-Guided Prediction."""
+"""Dual-Scale Analytical Ablation Modeling (DSA) and Physics-Guided Prediction."""
 
 from .analytical_models import (
     common_kinematics,
