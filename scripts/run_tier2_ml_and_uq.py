@@ -237,6 +237,7 @@ def run_tier2(output_dir: Path = OUTPUT_DIR) -> None:
         ("GPR (Raw)", "Raw", "GPR"),
         ("GPR (Log)", "Log", "GPR"),
         ("GPR (Geom)", "Geom", "GPR"),
+        ("PG-GPR (SEA)", "PG_SEA", "GPR"),
         ("PG-GPR (DSA)", "PG_DSA", "GPR"),
         ("PG-GBDT (DSA)", "PG_DSA", "GBDT"),
     ]

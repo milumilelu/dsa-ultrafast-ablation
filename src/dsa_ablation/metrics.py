@@ -65,7 +65,10 @@ def paired_bootstrap_ci(
 
     ci_lo = float(np.percentile(diffs, 2.5))
     ci_hi = float(np.percentile(diffs, 97.5))
-    p_boot = 2.0 * min(float(np.mean(diffs >= 0.0)), float(np.mean(diffs <= 0.0)))
+    if np.allclose(diffs, 0.0):
+        p_boot = float("nan")
+    else:
+        p_boot = 2.0 * min(float(np.mean(diffs >= 0.0)), float(np.mean(diffs <= 0.0)))
     try:
         _, p_wilc = wilcoxon(np.abs(yt - np.asarray(pred_a, dtype=float)), np.abs(yt - np.asarray(pred_b, dtype=float)))
     except Exception:

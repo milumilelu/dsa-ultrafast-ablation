@@ -35,6 +35,7 @@ def verify_all(output_dir: Path = OUTPUT_DIR) -> None:
     _assert_close("Table 4: Diamond L_pass/L_in median", float(dsa_p.loc["Diamond", "L_pass_over_L_in_med"]), 2.35, tol=0.03)
     _assert_close("Table 4: ZrO2 L_pass/L_in median", float(dsa_p.loc["ZrO2", "L_pass_over_L_in_med"]), 6.61, tol=0.05)
     _assert_close("Table 4: AlSiC L_pass/L_in median", float(dsa_p.loc["AlSiC", "L_pass_over_L_in_med"]), 0.95, tol=0.03)
+    _assert_close("Table 4: Diamond median q1/L_in", float(dsa_p.loc["Diamond", "q1_over_L_in_med"]), 17.47, tol=0.02)
     _assert_close("Table 4: AlSiC median q1/L_in", float(dsa_p.loc["AlSiC", "q1_over_L_in_med"]), 0.084, tol=0.005)
 
     # Table A.6: L_in -> inf limit
@@ -52,6 +53,7 @@ def verify_all(output_dir: Path = OUTPUT_DIR) -> None:
     _assert_close("Table 5: AlSiC PG-ET (DSA) CV RMSE", float(cv[(cv.material == "AlSiC") & (cv.model == "PG-ET (DSA)")].oof_rmse_um.iloc[0]), 5.63)
 
     grp = pd.read_csv(output_dir / "tier2_grouped_holdout.csv")
+    _assert_close("Table 5: ZrO2 PG-GPR (SEA) GroupKFold", float(grp[(grp.material == "ZrO2") & (grp.model == "PG-GPR (SEA)")].group_oof_rmse_um.iloc[0]), 4.95)
     _assert_close("Table 5: ZrO2 PG-GPR (DSA) GroupKFold", float(grp[(grp.material == "ZrO2") & (grp.model == "PG-GPR (DSA)")].group_oof_rmse_um.iloc[0]), 4.51)
     _assert_close("Table 5: AlSiC GPR (Geom) GroupKFold", float(grp[(grp.material == "AlSiC") & (grp.model == "GPR (Geom)")].group_oof_rmse_um.iloc[0]), 6.29)
 
