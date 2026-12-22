@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "Multiscale Analytical Ablation Modeling and Physics-Guided Depth Prediction for Ultrafast Laser Micro-Pocketing"
+message: "If you use this dataset or software in your research, please cite the accompanying manuscript."
+type: software
+authors:
+  - family-names: "Ren"
+    given-names: "Ziwei"
+    affiliation: "School of Software, Northwestern Polytechnical University"
+  - family-names: "Zhang"
+    given-names: "Shijin"
+    affiliation: "School of Software, Northwestern Polytechnical University"
+  - family-names: "Chen"
+    given-names: "Ming"
+    email: "chenmingnwpu@nwpu.edu.cn"
+    affiliation: "School of Software, Northwestern Polytechnical University"
+  - family-names: "Zheng"
+    given-names: "Chuangrui"
+    affiliation: "School of Software, Northwestern Polytechnical University"
+license: MIT
+repository-code: "https://github.com/milumilelu/dsa-ultrafast-ablation"
+keywords:
+  - ultrafast laser micro-pocketing
+  - dual-scale attenuation
+  - multiscale analytical ablation modeling
+  - physics-guided machine learning
+  - Gaussian process regression
