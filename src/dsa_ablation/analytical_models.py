@@ -183,7 +183,7 @@ def eval_lin_inf_limit(p, tau, f, v, h, n_p) -> np.ndarray:
 
 
 # -----------------------------------------------------------------------------
-# Bounded Multi-Start Nonlinear Least-Squares Fitters (Eq. 12)
+# Bounded Multi-Start Nonlinear Least-Squares Fitters (Eq. 13)
 # -----------------------------------------------------------------------------
 def fit_lin(tau, f, v, h, n_p, y) -> np.ndarray:
     best = None

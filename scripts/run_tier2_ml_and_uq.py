@@ -6,11 +6,11 @@ Reproduces:
   2. Condition-grouped five-fold holdout (GroupKFold) on ZrO2 and AlSiC (Table 5).
   3. Pass-1 (N_p = 1) vs. multi-pass (N_p >= 2) OOF RMSE decomposition (Table A.6).
   4. Small-sample learning curves (n_train = 15..38 on Diamond; 15 on ZrO2/AlSiC)
-     and strictly interior leave-one-pulse-duration-out holdouts (Fig. 6).
-  5. Matched-areal-dose ZrO2 multi-path GroupKFold case study (Fig. 7, Sec. 4.3).
+     and strictly interior leave-one-pulse-duration-out holdouts (Fig. 7, Sec. 4.4).
+  5. Matched-area-scan-rate ZrO2 multi-path GroupKFold case study (Fig. 5, Sec. 4.2).
   6. Scarce-sample diamond stratified residuals, strictly out-of-fold (M = 5)
      95% PI empirical coverage (both M-1 and exact finite-mixture M divisors),
-     and 25-model forecasts for the 8 unmeasured pockets (Tables A.4, A.5, Fig. 8).
+     and 25-model forecasts for the 8 unmeasured pockets (Tables A.4, A.5, Fig. 8, Fig. A.2).
 """
 from __future__ import annotations
 
@@ -272,7 +272,7 @@ def run_tier2(output_dir: Path = OUTPUT_DIR) -> None:
             })
 
     # ------------------------------------------------------------------
-    # 3. Matched-areal-dose ZrO2 case study (Sec. 4.3, Fig. 7)
+    # 3. Matched-area-scan-rate ZrO2 case study (Sec. 4.2, Fig. 5)
     # ------------------------------------------------------------------
     dfz = mats["ZrO2"].copy()
     tau, f, v, h, n_p, y = _extract_arrays(dfz)
@@ -311,7 +311,7 @@ def run_tier2(output_dir: Path = OUTPUT_DIR) -> None:
         })
 
     # ------------------------------------------------------------------
-    # 4. Learning curves & strictly interior pulse-width holdouts (Fig. 6)
+    # 4. Learning curves & strictly interior pulse-width holdouts (Sec. 4.4, Fig. 7)
     # ------------------------------------------------------------------
     lc_rows = []
     lc_budgets = {"Diamond": (15, 20, 25, 30, 38), "ZrO2": (15,), "AlSiC": (15,)}

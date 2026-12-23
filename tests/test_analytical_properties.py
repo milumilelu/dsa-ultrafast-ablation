@@ -60,6 +60,22 @@ def test_pass_allocation_theorem_direction():
     assert np.all(np.diff(d_dec) < 0.0)
 
 
+def test_pass_allocation_exact_endpoints():
+    """Property 2 (Eq. 10): Fixed-X endpoints equal F(X, L_in) at N_p=1 and F(X, L_pass) as N_p->inf."""
+    x_fixed = 45.0
+    for l_in, l_pass in [(8.0, 32.0), (20.0, 20.0), (35.0, 12.0)]:
+        f_in = l_in * np.log1p(x_fixed / l_in)
+        f_pass = l_pass * np.log1p(x_fixed / l_pass)
+        d_1 = eval_dsa_pass_allocation(x_fixed, 1.0, l_in=l_in, l_pass=l_pass)
+        d_inf = eval_dsa_pass_allocation(x_fixed, 1e8, l_in=l_in, l_pass=l_pass)
+        np.testing.assert_allclose(d_1, f_in, rtol=1e-12, atol=1e-12)
+        np.testing.assert_allclose(d_inf, f_pass, rtol=1e-6, atol=1e-6)
+        n_grid = np.array([1.0, 2.0, 5.0, 20.0, 100.0, 1e5])
+        d_seq = eval_dsa_pass_allocation(x_fixed, n_grid, l_in=l_in, l_pass=l_pass)
+        span = abs(f_pass - f_in)
+        assert np.all(np.abs(d_seq - f_in) <= span + 1e-10)
+
+
 def test_asymptotic_lin_infinity_limit():
     """Property 3: Large L_in approaches the no-within-pass-compression limit (d_1 = q_1)."""
     tau, f, v, h, n_p = [1000.0], [40.0], [15.0], [8.0], [5.0]
@@ -69,7 +85,7 @@ def test_asymptotic_lin_infinity_limit():
 
 
 def test_strict_concavity_and_vh_invariance():
-    """Property 4 (Eq. 10): DSA is strictly concave in N_p and depends on (v, h) only via v*h."""
+    """Property 4 (Eq. 11): DSA is strictly concave in N_p and depends on (v, h) only via v*h."""
     p = [86.3, 0.12, 0.90, 6.01, 39.03]
     n_grid = np.array([1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
     d_seq = eval_dsa(p, np.full_like(n_grid, 1000.0), np.full_like(n_grid, 40.0),

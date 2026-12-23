@@ -57,16 +57,16 @@ def verify_all(output_dir: Path = OUTPUT_DIR) -> None:
     _assert_close("Table 5: ZrO2 PG-GPR (DSA) GroupKFold", float(grp[(grp.material == "ZrO2") & (grp.model == "PG-GPR (DSA)")].group_oof_rmse_um.iloc[0]), 4.51)
     _assert_close("Table 5: AlSiC GPR (Geom) GroupKFold", float(grp[(grp.material == "AlSiC") & (grp.model == "GPR (Geom)")].group_oof_rmse_um.iloc[0]), 6.29)
 
-    # Section 4.3: Matched-areal-dose ZrO2 pair & Diamond UQ coverage
+    # Section 4.2 & 4.4: Matched-area-scan-rate ZrO2 pair & Diamond UQ coverage
     pair = pd.read_csv(output_dir / "tier2_zro2_matched_vh_case.csv").set_index("h_um")
-    _assert_close("Sec. 4.3: ZrO2 h=6 DSA GroupKFold RMSE", float(pair.loc[6.0, "rmse_dsa_um"]), 15.72)
-    _assert_close("Sec. 4.3: ZrO2 h=6 PG-GPR GroupKFold RMSE", float(pair.loc[6.0, "rmse_pg_gpr_um"]), 1.12, tol=0.05)
-    _assert_close("Sec. 4.3: ZrO2 h=10 DSA GroupKFold RMSE", float(pair.loc[10.0, "rmse_dsa_um"]), 6.84)
-    _assert_close("Sec. 4.3: ZrO2 h=10 PG-GPR GroupKFold RMSE", float(pair.loc[10.0, "rmse_pg_gpr_um"]), 2.89, tol=0.05)
+    _assert_close("Sec. 4.2: ZrO2 h=6 DSA GroupKFold RMSE", float(pair.loc[6.0, "rmse_dsa_um"]), 15.72)
+    _assert_close("Sec. 4.2: ZrO2 h=6 PG-GPR GroupKFold RMSE", float(pair.loc[6.0, "rmse_pg_gpr_um"]), 1.12, tol=0.05)
+    _assert_close("Sec. 4.2: ZrO2 h=10 DSA GroupKFold RMSE", float(pair.loc[10.0, "rmse_dsa_um"]), 6.84)
+    _assert_close("Sec. 4.2: ZrO2 h=10 PG-GPR GroupKFold RMSE", float(pair.loc[10.0, "rmse_pg_gpr_um"]), 2.89, tol=0.05)
 
     uq = json.loads((output_dir / "tier2_diamond_pi_coverage.json").read_text(encoding="utf-8"))
-    _assert_close("Sec. 4.3: Diamond 95% PI coverage (M-1)", float(uq["coverage_95_ddof1_pct"]), 96.2, tol=0.1)
-    _assert_close("Sec. 4.3: Diamond 95% PI coverage (M)", float(uq["coverage_95_ddof0_pct"]), 94.2, tol=0.1)
+    _assert_close("Sec. 4.4: Diamond 95% PI coverage (M-1)", float(uq["coverage_95_ddof1_pct"]), 96.2, tol=0.1)
+    _assert_close("Sec. 4.4: Diamond 95% PI coverage (M)", float(uq["coverage_95_ddof0_pct"]), 94.2, tol=0.1)
 
     print("  All manuscript headline metrics verified within tolerance.")
 

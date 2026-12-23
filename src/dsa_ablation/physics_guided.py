@@ -25,7 +25,7 @@ def build_feature_matrix(
 ) -> np.ndarray:
     """Construct feature matrix for raw, engineered, log-linearized, or physics-guided models.
 
-    Primary representation ``"PG_DSA"`` matches Eq. (11) of the manuscript:
+    Primary representation ``"PG_DSA"`` matches Eq. (12) of the manuscript:
         x_PG = [D_DSA, ln(1 + D_DSA), ln(tau), ln(1 + f), ln(v), 1/h, N_p].
     """
     tau = np.asarray(tau_fs, dtype=float)
